@@ -1,16 +1,39 @@
-# React + Vite
+مهامي | تطبيق قائمة المهام بـ React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+تطبيق لإدارة المهام اليومية مبني بـ React و Vite، ويطبّق مفاهيم useState Hook، مع حفظ المهام في المتصفح، ضمن واجهة على شكل لوحة تحكم متجاوبة.
 
-Currently, two official plugins are available:
+المزايا
+إضافة المهام وحذفها وتبديل حالة إنجازها.
+تصفية المهام: الكل، المتبقية، المنجزة.
+بحث فوري في عناوين المهام.
+حذف جميع المهام المنجزة دفعة واحدة.
+حفظ المهام في المتصفح لتبقى بعد تحديث الصفحة.
+إحصائيات مباشرة: عدد المهام ونسبتا الإنجاز والمتبقي.
+ثيم فاتح وثيم داكن.
+تصميم متجاوب مع الحاسوب والجهاز اللوحي والهاتف.
+المفاهيم المطبّقة
+المفهوم	استخدامه في التطبيق
+Boolean State	التبديل بين الثيمين
+String State	حقل الإدخال والبحث والفلتر المختار
+Array of Objects	قائمة المهام { id, title, done }
+Functional Updates و Spread	إضافة المهام دون تعديل القائمة القديمة
+map و filter	العرض والتعديل والحذف والتصفية
+Derived Values	حساب الإحصائيات أثناء العرض دون تخزينها
+Controlled Inputs	ربط حقول الإدخال بالـ State
+Conditional Rendering	رسالة القائمة الفارغة وزر حذف المنجزة
+إضافة على محتوى الدرس
+المفهوم	سبب إضافته
+localStorage	تخزين المهام في المتصفح حتى لا تضيع عند تحديث الصفحة
+useEffect	حفظ القائمة كلما تغيّرت
+JSON.stringify و JSON.parse	تحويل القائمة إلى نص للحفظ، وإعادتها عند القراءة
+بنية المشروع
+src/
+├── App.jsx    منطق التطبيق وواجهته
+├── App.css    التصميم والثيمات
+└── main.jsx   نقطة تشغيل React
+التشغيل
+bash
+npm install
+npm run dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+إعداد المهندسة سارة يوسف السكر
