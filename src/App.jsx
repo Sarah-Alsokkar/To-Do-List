@@ -87,7 +87,6 @@ export default function App() {
         <main>
           <header>
             <h2>📚 أهلاً بك، يومك منظّم ✒️</h2>
-            <p>تطبيق مهام مبني بـ React لتطبيق درس useState Hook</p>
             <input value={search} onChange={e => setSearch(e.target.value)}
               placeholder="ابحث في المهام" aria-label="بحث" />
           </header>
