@@ -1,0 +1,435 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    display: block;
+}
+
+#root {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* الثيم النهاري: كريمي مع ألوان غنية */
+.app {
+    --bg: #f8f5ef;
+    --board: #ffffff;
+    --side: #fcfaf6;
+    --panel: #fbf8f3;
+    --card: #ffffff;
+    --fg: #2b2420;
+    --muted: #756960;
+    --accent: #1f4e55;
+    --on: #ffffff;
+    --hero: #1f4e55;
+    --add: #fdf4e0;
+    --line: #eee7da;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: clamp(10px, 3vw, 40px);
+    background: var(--bg);
+    color: var(--fg);
+    text-align: right;
+    font-family: 'Alexandria', Tahoma, sans-serif;
+}
+
+/* الثيم الليلي: كحلي بترولي مع ذهبي */
+.app.dark {
+    --bg: #0a171d;
+    --board: #10242c;
+    --side: #15303a;
+    --panel: #17343f;
+    --card: #20444f;
+    --fg: #fbf3e2;
+    --muted: #b7c7c6;
+    --accent: #e8b85c;
+    --on: #1c1406;
+    --hero: #7a2838;
+    --add: #1d3f49;
+    --line: #2d525d;
+}
+
+.board {
+    width: 100%;
+    max-width: 1150px;
+    display: grid;
+    grid-template-columns: 200px 1fr 230px;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 28px;
+    background: var(--board);
+    box-shadow: 0 30px 70px #0004;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 18px;
+    border-radius: 99px;
+    background: var(--card);
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: inherit;
+    margin: 0;
+}
+
+h2 {
+    font-size: 1.4rem;
+    color: inherit;
+    margin: 0;
+    white-space: nowrap;
+}
+
+h3 {
+    font-size: .95rem;
+    font-weight: 500;
+    color: inherit;
+    margin: 0 0 12px;
+}
+
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 18px;
+    border-radius: 20px;
+    background: var(--side);
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+nav button {
+    padding: 12px 16px;
+    border-radius: 14px;
+    text-align: right;
+}
+
+nav button.active {
+    background: var(--accent);
+    color: var(--on);
+}
+
+.theme {
+    margin-top: auto;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--panel);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+header input {
+    max-width: 260px;
+    background: var(--panel);
+}
+
+.panel {
+    padding: 18px;
+    border-radius: 20px;
+    background: var(--panel);
+}
+
+form {
+    display: flex;
+    gap: 8px;
+}
+
+form button {
+    padding: 10px 24px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: var(--on);
+}
+
+ul {
+    list-style: none;
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 0 14px;
+    border-radius: 16px;
+    background: var(--card);
+}
+
+.toggle {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    text-align: right;
+}
+
+.check {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: .8rem;
+}
+
+.done .check {
+    background: var(--accent);
+    color: var(--on);
+}
+
+.title {
+    overflow-wrap: anywhere;
+}
+
+.done .title {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.del,
+.empty {
+    color: var(--muted);
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+}
+
+.clear {
+    margin-top: 8px;
+    text-decoration: underline;
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.stat {
+    flex: 1;
+    padding: 18px;
+    border-radius: 20px;
+    background: var(--stat);
+    color: #fff;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #edc168;
+}
+
+.stat p {
+    font-size: .8rem;
+}
+
+.ring {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--c) var(--p), #ffffff33 0);
+}
+
+.ring span {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--stat);
+    font-weight: 800;
+}
+
+@media (max-width: 960px) {
+    .board {
+        grid-template-columns: 180px 1fr;
+    }
+
+    .stats {
+        grid-column: 1 / -1;
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 640px) {
+    .board {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    nav {
+        flex-direction: row;
+    }
+
+    nav button {
+        flex: 1;
+        text-align: center;
+        padding: 10px 4px;
+    }
+
+    header,
+    .stats {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    header input {
+        max-width: none;
+    }
+}
+
+/* لمسات التصميم: لافتة علوية وبطاقات ملونة */
+header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 30px 22px;
+    border-radius: 20px;
+    background: var(--hero);
+    color: #fff6e3;
+    border-bottom: 5px solid #d9a94e;
+}
+
+header h2 {
+    white-space: normal;
+}
+
+header input {
+    max-width: 360px;
+    background: #fffaf0;
+    color: #2b2420;
+}
+
+header input::placeholder {
+    color: #756960;
+}
+
+.panel,
+aside {
+    border: 1px solid var(--line);
+}
+
+.panel.new {
+    background: var(--add);
+}
+
+h3 {
+    font-weight: 800;
+}
+
+li {
+    border: 1px solid var(--line);
+    border-right: 6px solid #1f4e55;
+}
+
+li:nth-child(even) {
+    border-right-color: #8a2f42;
+}
+
+li:nth-child(3n) {
+    border-right-color: #d9a94e;
+}
+
+.stat {
+    background: #1f4e55;
+    color: #fff6e3;
+}
+
+.stat:nth-child(2) {
+    background: #7a2838;
+}
+
+.stat:nth-child(3) {
+    background: #9a6a24;
+}
+
+.stat p {
+    color: #e6dcc6;
+}
+
+.stat strong {
+    color: #f0c46c;
+}
+
+.ring {
+    background: conic-gradient(var(--c) var(--p), #ffffff30 0);
+}
+
+.ring span {
+    background: inherit;
+}
+
+.stat:nth-child(2) .ring span {
+    background: #7a2838;
+}
+
+.stat:nth-child(3) .ring span {
+    background: #9a6a24;
+}
+
+footer {
+    grid-column: 1 / -1;
+    padding: 16px;
+    border-top: 2px solid #d9a94e;
+    text-align: center;
+    font-weight: 500;
+}
